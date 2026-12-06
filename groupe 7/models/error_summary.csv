@@ -1,0 +1,15 @@
+Indicateur,Valeur
+Nombre de predictions,2607.0
+Biais moyen,-0.77019997964414
+Residuel median,-0.3285439214239716
+Ecart-type des residus,14.48701033366036
+Erreur absolue moyenne,5.461332713484074
+Erreur absolue mediane,2.116803286312944
+Erreur absolue maximale,180.6976372423055
+Percentile 90,10.392259789908842
+Percentile 95,18.334101377633576
+Percentile 99,69.86536411769413
+Erreurs <= 5 kWh (%),73.30264672036823
+Erreurs <= 10 kWh (%),89.64326812428078
+Erreurs <= 20 kWh (%),95.55044112006136
+Erreurs > 50 kWh (%),1.3041810510164942

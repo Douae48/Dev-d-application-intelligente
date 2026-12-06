@@ -1,0 +1,276 @@
+{
+    "model": "random_forest_tuned",
+    "strategy": "recursive",
+    "evaluation_dataset": "test",
+    "evaluation_method": "rolling_origin",
+    "temperature_source": "observed_historical",
+    "horizon_hours": 24,
+    "stride_hours": 24,
+    "test_observations": 2607,
+    "windows": 108,
+    "evaluated_predictions": 2592,
+    "excluded_observations": 15,
+    "execution_time_seconds": 117.34939580000355,
+    "global_metrics": [
+        {
+            "model": "random_forest_recursive",
+            "observations": 2592,
+            "mae": 17.210911375128887,
+            "rmse": 34.22203112942483,
+            "r2": 0.8492420927733388,
+            "mape": 7.429912109617695,
+            "improvement_pct": 63.23587923187183
+        },
+        {
+            "model": "naive_daily",
+            "observations": 2592,
+            "mae": 31.659392361111113,
+            "rmse": 58.07482961810955,
+            "r2": 0.5658453821484635,
+            "mape": 12.903657461960591,
+            "improvement_pct": 32.3725688407522
+        },
+        {
+            "model": "naive_weekly",
+            "observations": 2592,
+            "mae": 38.96938348765432,
+            "rmse": 67.74353841382103,
+            "r2": 0.40924923807679403,
+            "mape": 16.875208845588478,
+            "improvement_pct": 16.75774225007335
+        },
+        {
+            "model": "naive_persistence",
+            "observations": 2592,
+            "mae": 46.81442399691358,
+            "rmse": 61.640309757724,
+            "r2": 0.5108994389009971,
+            "mape": 19.378422650540596,
+            "improvement_pct": 0.0
+        }
+    ],
+    "random_forest_horizon_metrics": [
+        {
+            "horizon_hours": 1,
+            "model": "random_forest_recursive",
+            "observations": 108,
+            "mae": 5.384564190622644,
+            "rmse": 8.711245515930068,
+            "r2": 0.9882603414737321,
+            "mape": 1.8744275029416113
+        },
+        {
+            "horizon_hours": 2,
+            "model": "random_forest_recursive",
+            "observations": 108,
+            "mae": 6.7831080760568625,
+            "rmse": 13.739142593259324,
+            "r2": 0.9737178198514018,
+            "mape": 2.609909328394781
+        },
+        {
+            "horizon_hours": 3,
+            "model": "random_forest_recursive",
+            "observations": 108,
+            "mae": 12.817953286076524,
+            "rmse": 25.109631996117717,
+            "r2": 0.9204893041558748,
+            "mape": 4.402096849972273
+        },
+        {
+            "horizon_hours": 4,
+            "model": "random_forest_recursive",
+            "observations": 108,
+            "mae": 16.32997747956847,
+            "rmse": 29.46122545551069,
+            "r2": 0.8975700654616513,
+            "mape": 5.604445195222993
+        },
+        {
+            "horizon_hours": 5,
+            "model": "random_forest_recursive",
+            "observations": 108,
+            "mae": 17.984553719812784,
+            "rmse": 32.36317693255192,
+            "r2": 0.8851379368899095,
+            "mape": 6.198057292050502
+        },
+        {
+            "horizon_hours": 6,
+            "model": "random_forest_recursive",
+            "observations": 108,
+            "mae": 20.44511944944709,
+            "rmse": 37.90567293613012,
+            "r2": 0.8416351665637737,
+            "mape": 7.144175975877494
+        },
+        {
+            "horizon_hours": 7,
+            "model": "random_forest_recursive",
+            "observations": 108,
+            "mae": 21.538644122997727,
+            "rmse": 39.17904744772871,
+            "r2": 0.8353558386516831,
+            "mape": 7.517931198476847
+        },
+        {
+            "horizon_hours": 8,
+            "model": "random_forest_recursive",
+            "observations": 108,
+            "mae": 22.791843856806324,
+            "rmse": 43.9029309896279,
+            "r2": 0.7939674124319211,
+            "mape": 8.469660105204502
+        },
+        {
+            "horizon_hours": 9,
+            "model": "random_forest_recursive",
+            "observations": 108,
+            "mae": 23.736979615717583,
+            "rmse": 42.837350056245135,
+            "r2": 0.7702308633412331,
+            "mape": 9.265504359511828
+        },
+        {
+            "horizon_hours": 10,
+            "model": "random_forest_recursive",
+            "observations": 108,
+            "mae": 23.22808003470303,
+            "rmse": 41.810016708720894,
+            "r2": 0.7493720746763669,
+            "mape": 9.952553341733916
+        },
+        {
+            "horizon_hours": 11,
+            "model": "random_forest_recursive",
+            "observations": 108,
+            "mae": 20.835190235311124,
+            "rmse": 40.21424523030796,
+            "r2": 0.7476212144499641,
+            "mape": 9.804913217509057
+        },
+        {
+            "horizon_hours": 12,
+            "model": "random_forest_recursive",
+            "observations": 108,
+            "mae": 17.57563520883588,
+            "rmse": 36.071819738275984,
+            "r2": 0.787116212671279,
+            "mape": 8.629132109717451
+        },
+        {
+            "horizon_hours": 13,
+            "model": "random_forest_recursive",
+            "observations": 108,
+            "mae": 15.350204541892223,
+            "rmse": 30.64066173024545,
+            "r2": 0.8412296930579134,
+            "mape": 7.419429916123373
+        },
+        {
+            "horizon_hours": 14,
+            "model": "random_forest_recursive",
+            "observations": 108,
+            "mae": 12.905961233305188,
+            "rmse": 25.86305363843063,
+            "r2": 0.8859759012804789,
+            "mape": 5.924988164843302
+        },
+        {
+            "horizon_hours": 15,
+            "model": "random_forest_recursive",
+            "observations": 108,
+            "mae": 11.571028738293693,
+            "rmse": 23.56141556981228,
+            "r2": 0.9014841408280463,
+            "mape": 5.313299393667342
+        },
+        {
+            "horizon_hours": 16,
+            "model": "random_forest_recursive",
+            "observations": 108,
+            "mae": 12.368870666139376,
+            "rmse": 26.410585822061236,
+            "r2": 0.8712382960653591,
+            "mape": 5.828620055950387
+        },
+        {
+            "horizon_hours": 17,
+            "model": "random_forest_recursive",
+            "observations": 108,
+            "mae": 12.704664204504816,
+            "rmse": 28.430717359745163,
+            "r2": 0.8489478339260368,
+            "mape": 6.156584687859627
+        },
+        {
+            "horizon_hours": 18,
+            "model": "random_forest_recursive",
+            "observations": 108,
+            "mae": 14.834346901880927,
+            "rmse": 33.46585600877242,
+            "r2": 0.801504090411428,
+            "mape": 6.884467303824342
+        },
+        {
+            "horizon_hours": 19,
+            "model": "random_forest_recursive",
+            "observations": 108,
+            "mae": 13.969514112152199,
+            "rmse": 29.61012055610311,
+            "r2": 0.8326208780549123,
+            "mape": 6.70613875673443
+        },
+        {
+            "horizon_hours": 20,
+            "model": "random_forest_recursive",
+            "observations": 108,
+            "mae": 16.641163823646064,
+            "rmse": 35.22690981440832,
+            "r2": 0.7610717433677865,
+            "mape": 8.22912138179971
+        },
+        {
+            "horizon_hours": 21,
+            "model": "random_forest_recursive",
+            "observations": 108,
+            "mae": 17.63658412991445,
+            "rmse": 37.93219552002989,
+            "r2": 0.7037996440317946,
+            "mape": 8.794708726449532
+        },
+        {
+            "horizon_hours": 22,
+            "model": "random_forest_recursive",
+            "observations": 108,
+            "mae": 20.682160883138526,
+            "rmse": 43.470515812244905,
+            "r2": 0.5812463207600664,
+            "mape": 10.539537657581759
+        },
+        {
+            "horizon_hours": 23,
+            "model": "random_forest_recursive",
+            "observations": 108,
+            "mae": 23.40338596159409,
+            "rmse": 41.72329024591666,
+            "r2": 0.5834893847355533,
+            "mape": 11.83299961105526
+        },
+        {
+            "horizon_hours": 24,
+            "model": "random_forest_recursive",
+            "observations": 108,
+            "mae": 31.542338530675696,
+            "rmse": 43.82387189429278,
+            "r2": 0.6152841515894651,
+            "mape": 13.215188498322346
+        }
+    ],
+    "daily_total_metrics": {
+        "mae": 312.8963972851655,
+        "rmse": 556.5650917156433,
+        "r2": 0.8993947254220752,
+        "mape": 5.271786569674847
+    }
+}

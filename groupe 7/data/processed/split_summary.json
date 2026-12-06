@@ -1,0 +1,30 @@
+{
+    "total_observations": 17376,
+    "split_strategy": "chronological",
+    "datasets": {
+        "train": {
+            "observations": 12163,
+            "start_date": "2016-01-08 00:00:00",
+            "end_date": "2017-05-28 18:00:00",
+            "features": 23,
+            "missing_values": 0,
+            "percentage": 70.0
+        },
+        "validation": {
+            "observations": 2606,
+            "start_date": "2017-05-28 19:00:00",
+            "end_date": "2017-09-14 08:00:00",
+            "features": 23,
+            "missing_values": 0,
+            "percentage": 15.0
+        },
+        "test": {
+            "observations": 2607,
+            "start_date": "2017-09-14 09:00:00",
+            "end_date": "2017-12-31 23:00:00",
+            "features": 23,
+            "missing_values": 0,
+            "percentage": 15.0
+        }
+    }
+}
