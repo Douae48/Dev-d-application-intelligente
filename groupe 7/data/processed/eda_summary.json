@@ -1,0 +1,53 @@
+{
+    "building": {
+        "building_id": "Hog_office_Bill",
+        "site_id": "Hog",
+        "building_type": "Office",
+        "surface_m2": 13375.5
+    },
+    "dataset": {
+        "start_date": "2016-01-01 00:00:00",
+        "end_date": "2017-12-31 23:00:00",
+        "observations": 17544,
+        "frequency": "hourly",
+        "missing_values": 0,
+        "imputed_temperatures": 4
+    },
+    "consumption": {
+        "total_kwh": 5102689.78,
+        "mean_kwh": 290.85,
+        "min_kwh": 85.275,
+        "max_kwh": 595.904,
+        "std_kwh": 95.279
+    },
+    "patterns": {
+        "peak_hour": 15,
+        "lowest_hour": 5,
+        "weekday_mean_kwh": 304.01,
+        "weekend_mean_kwh": 258.21,
+        "weekend_reduction_pct": 15.06,
+        "peak_season": "Été"
+    },
+    "correlations": {
+        "pearson_temperature": 0.7222,
+        "spearman_temperature": 0.7504,
+        "autocorrelations": {
+            "1": 0.9801,
+            "2": 0.9435,
+            "3": 0.8995,
+            "6": 0.7609,
+            "12": 0.5971,
+            "24": 0.8545,
+            "48": 0.7388,
+            "72": 0.7056,
+            "168": 0.8188,
+            "336": 0.7881
+        }
+    },
+    "data_quality": {
+        "iqr_outliers": 0,
+        "suspected_constant_periods": 2,
+        "suspected_observations": 727,
+        "suspected_percentage": 4.14
+    }
+}

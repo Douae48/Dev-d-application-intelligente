@@ -1,0 +1,41 @@
+{
+    "evaluation_dataset": "validation",
+    "forecast_horizon_hours": 1,
+    "evaluation_strategy": "rolling_one_step",
+    "observations": 2606,
+    "selection_metric": "mae",
+    "best_baseline": {
+        "model": "naive_hourly",
+        "feature": "lag_1",
+        "mae": 9.85019915579432,
+        "rmse": 17.17118602670471,
+        "r2": 0.8873290036835269,
+        "mape": 2.5099192837148467
+    },
+    "results": [
+        {
+            "model": "naive_hourly",
+            "feature": "lag_1",
+            "mae": 9.85019915579432,
+            "rmse": 17.17118602670471,
+            "r2": 0.8873290036835269,
+            "mape": 2.5099192837148467
+        },
+        {
+            "model": "naive_weekly",
+            "feature": "lag_168",
+            "mae": 21.81330199539524,
+            "rmse": 32.96802283820954,
+            "r2": 0.5846661260264912,
+            "mape": 5.8257007281705215
+        },
+        {
+            "model": "naive_daily",
+            "feature": "lag_24",
+            "mae": 23.759599769762083,
+            "rmse": 39.257089470716224,
+            "r2": 0.4110916071545617,
+            "mape": 6.160059036328076
+        }
+    ]
+}
