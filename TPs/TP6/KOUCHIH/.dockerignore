@@ -1,0 +1,24 @@
+# Fichiers locaux et temporaires
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.git/
+dist/
+build/
+*.egg-info/
+tests/
+
+# Données et modèle
+data/
+models/
+
+# Informations confidentielles
+.env
+
+# Tracking MLflow
+mlflow.db
+mlruns/
+
+# DVC
+.dvc/
