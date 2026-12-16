@@ -1,0 +1,13 @@
+
+.venv/
+.git/
+__pycache__/
+**/__pycache__/
+.pytest_cache/
+*.pyc
+notebooks/
+data/raw/
+models/candidates/
+tests/
+.env
+.vscode/
