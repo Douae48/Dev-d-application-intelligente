@@ -1,0 +1,11 @@
+# EnergiCast - Groupe 7 (Sara Hasnaoui)
+# Python 3.11.14 / 3.11.18
+# Dependencies for Streamlit frontend and intelligent assistant
+# Note: scikit-learn and joblib are intentionally excluded — the frontend calls FastAPI over HTTP.
+
+streamlit==1.69.0
+httpx==0.29.0
+pandas==3.1.2
+numpy==2.4.6
+plotly==7.2.0
+scipy
