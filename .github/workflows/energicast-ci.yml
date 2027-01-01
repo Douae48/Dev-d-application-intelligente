@@ -67,3 +67,27 @@ jobs:
             docker tag "energicast-$service:local" "$image"
             docker push "$image"
           done
+  rollback:
+    if: github.ref == 'refs/tags/v1.0'
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          lfs: false
+      - name: Vérifier les images publiées sur un hôte neuf
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          export ENERGICAST_API_KEY=$(openssl rand -hex 32)
+          export ENERGICAST_ADMIN_KEY=$(openssl rand -hex 32)
+          for tag in v1.0 v1.0-rc1 v1.0; do
+            python scripts/deploy.py "$tag"
+            docker compose exec -T frontend python -c "from energicast.client import Client; c=Client(); h=c.call('history'); p=c.call('predict',dict(timestamp='2018-01-01T00:00:00',temperature=5,history=[r['electricity_kwh'] for r in h])); assert p['prediction_kwh']>=0; print(p)"
+            curl --fail --silent http://127.0.0.1:8501/_stcore/health
+          done
+          cat runtime/deployments.log
+      - if: always()
+        run: ENERGICAST_API_KEY=cleanup docker compose down

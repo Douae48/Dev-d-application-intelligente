@@ -56,6 +56,7 @@ rows=[dict(timestamp=d.isoformat(),temperature=float(12+7*np.sin(i/73)),electric
 with TestClient(app) as api:
     reply=api.post('/v1/observations',json=rows,headers={'X-API-Key':os.environ['ENERGICAST_ADMIN_KEY']})
     assert reply.status_code==200,reply.text[:200]
+    assert reply.json()["drift"]["state"]=="alert"
 assert report()['drift']['state']=='alert'
 print('SIMULATION drift',report()['drift'],flush=True)
 train()

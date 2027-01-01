@@ -29,8 +29,12 @@ def acceptable(scores):
 
 
 def recursive(model, frame):
+    # Small single-row calls are faster without joblib worker creation.
+    from copy import copy
+
     from energicast.predict import build_prediction_features
 
+    model = copy(model).set_params(n_jobs=1)
     errors = []
     for start in range(len(frame) - 168, len(frame), 24):
         history = frame.iloc[start - 168 : start].electricity_kwh.tolist()

@@ -121,6 +121,14 @@ try:
         st.caption(
             "La dérive nécessite 24 observations. Les erreurs prédictives exigent des relevés après prévision."
         )
+        pairs = stats.pop("recent_pairs", [])
+        if pairs:
+            st.subheader("Mesures et prévisions à une heure")
+            series = pd.DataFrame(pairs).set_index("ts")[["electricity_kwh", "kwh"]]
+            series.columns = ["Mesure (kWh)", "Prévision (kWh)"]
+            st.line_chart(series)
+        else:
+            st.info("En attente de mesures associées à des prévisions antérieures.")
         st.json(stats)
 except httpx.HTTPStatusError as exc:
     st.error(

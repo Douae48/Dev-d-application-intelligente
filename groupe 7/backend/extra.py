@@ -83,4 +83,15 @@ def ingest(rows: Annotated[list[Reading], Field(min_length=1, max_length=8760)])
         )
     except sqlite3.IntegrityError as exc:
         raise HTTPException(409, "Doublon horaire, lot refusé") from exc
-    return {"accepted": len(rows)}
+    # Signal immediately after ingestion, even when no dashboard is open.
+    import logging
+
+    logger = logging.getLogger("energicast.observations")
+    try:
+        state = monitoring.report()
+    except (OSError, sqlite3.Error, ValueError):
+        logger.exception("Monitoring indisponible après insertion")
+        return {"accepted": len(rows), "monitoring": "unavailable"}
+    for warning in state["alerts"]:
+        logger.warning("%s", warning)
+    return {"accepted": len(rows), "alerts": state["alerts"], "drift": state["drift"]}

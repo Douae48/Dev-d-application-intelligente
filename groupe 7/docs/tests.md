@@ -19,3 +19,10 @@ La CI est configurée dans .github/workflows/energicast-ci.yml à la racine du d
 | Drift contrôlé | Simulation +200 kWh, 168 heures, décalage standardisé 4,474 et alerte. Aucune preuve de dérive réelle. |
 
 Dans le registre Docker de cette démonstration, l’import 48ebbfec2ed440b49b3a89162c4e1081 correspond à la version 2 utilisée. La version 3 issue du run e24e04f344be4048b7c06cb76140a4d6 reste candidate. Ces identifiants changent lors d’une nouvelle installation. Aucun tag distant, rollback GHCR ou déploiement externe vérifié.
+
+## Répétition du 1er janvier 2027
+
+- Clone indépendant de la branche de livraison sur le même ordinateur, sous un autre chemin. Git LFS a restitué le Joblib attendu. L’import de l’archive DVC a récupéré cinq objets pour quatre tables.
+- Nouvel environnement Python 3.11.14, 179 paquets compatibles. 120 tests réussis dans cet environnement et contrôle AppTest des quatre pages avec une deuxième pile Docker isolée.
+- Le scénario synthétique de 1 008 heures a déclenché l’alerte. DVC et un registre temporaire ont conservé la nouvelle expérience pendant le test. Le service a chargé la version 1 de ce registre de test puis le modèle initial. Les deux appels de prévision ont répondu en HTTP 200. La règle de comparaison rejette aussi un score dégradé injecté dans le test. Ces mesures ne décrivent pas les performances réelles du bâtiment.
+- [Validation initiale GitHub Actions](https://github.com/Douae48/Dev-d-application-intelligente/actions/runs/53173589593) et [historique des vérifications de la livraison](https://github.com/Douae48/Dev-d-application-intelligente/pull/13/checks). Les publications versionnées et le test de retour arrière sont suivis séparément sur le workflow du tag final.

@@ -159,6 +159,10 @@ def report():
         "observations": len(actual),
         "drift": change,
         "performance": scores,
+        "recent_pairs": matched.loc[matched["h"] == 1]
+        .head(168)
+        .iloc[::-1]
+        .to_dict("records"),
         "alerts": alerts,
     }
 

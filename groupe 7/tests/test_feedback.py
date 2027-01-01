@@ -33,6 +33,8 @@ def test_errors_only_before_target():
                     (t.isoformat(), 1, k, v, when),
                 )
     out = report()
+    assert len(out["recent_pairs"]) == 24
+    assert out["recent_pairs"][0]["kwh"] == 200
     assert out["performance"]["1"] == {"n": 24, "mae": 40, "rmse": 40}
     assert any("MAE" in item for item in out["alerts"])
 
