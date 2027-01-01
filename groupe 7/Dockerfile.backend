@@ -1,5 +1,6 @@
 
 FROM python:3.11.14-slim
+LABEL org.opencontainers.image.source="https://github.com/Douae48/Dev-d-application-intelligente"
 
 WORKDIR /app
 
