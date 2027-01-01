@@ -12,14 +12,12 @@ import json
 import pandas as pd
 
 from energicast.config import (
-    PROCESSED_DIR,
     MODELS_DIR,
-    TIMESTAMP_COLUMN,
+    PROCESSED_DIR,
     TARGET_COLUMN,
+    TIMESTAMP_COLUMN,
 )
-
 from energicast.metrics import evaluate_predictions
-
 
 BASELINES = {
     "naive_hourly": "lag_1",
@@ -120,7 +118,7 @@ def save_baseline_results(
         "evaluation_dataset": "validation",
         "forecast_horizon_hours": 1,
         "evaluation_strategy": "rolling_one_step",
-        "observations": int(len(df)),
+        "observations": len(df),
         "selection_metric": "mae",
         "best_baseline": best_baseline,
         "results": results.to_dict(

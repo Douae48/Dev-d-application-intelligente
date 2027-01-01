@@ -6,19 +6,17 @@ import pandas as pd
 
 from energicast.config import (
     CLEAN_DATA_PATH,
-    PROCESSED_DIR,
+    MAX_FORECAST_HORIZON,
+    MIN_HISTORY_HOURS,
     MODELS_DIR,
-    TIMESTAMP_COLUMN,
+    PROCESSED_DIR,
     TARGET_COLUMN,
     TEMPERATURE_COLUMN,
-    MIN_HISTORY_HOURS,
-    MAX_FORECAST_HORIZON,
+    TIMESTAMP_COLUMN,
 )
-
-from energicast.predict import load_model
 from energicast.forecast import forecast_recursive
 from energicast.metrics import evaluate_predictions
-
+from energicast.predict import load_model
 
 HORIZON = MAX_FORECAST_HORIZON
 STRIDE = 24
@@ -279,7 +277,7 @@ def compute_horizon_metrics(predictions):
             results.append({
                 "horizon_hours": int(horizon),
                 "model": model_name,
-                "observations": int(len(group)),
+                "observations": len(group),
                 **metrics,
             })
 
@@ -302,7 +300,7 @@ def compute_global_metrics(predictions):
 
         results.append({
             "model": model_name,
-            "observations": int(len(predictions)),
+            "observations": len(predictions),
             **metrics,
         })
 
@@ -409,9 +407,7 @@ def save_results(
             predictions["window_id"].nunique()
         ),
 
-        "evaluated_predictions": int(
-            len(predictions)
-        ),
+        "evaluated_predictions": len(predictions),
 
         "excluded_observations": int(
             test_observations - len(predictions)

@@ -13,28 +13,23 @@ import time
 import joblib
 import numpy as np
 import pandas as pd
-
+from sklearn.ensemble import RandomForestRegressor
 from sklearn.model_selection import (
     RandomizedSearchCV,
     TimeSeriesSplit,
 )
-
-from sklearn.ensemble import RandomForestRegressor
-
 from xgboost import XGBRegressor
 
 from energicast.config import (
+    FEATURE_COLUMNS,
     MODELS_DIR,
     RANDOM_STATE,
-    FEATURE_COLUMNS,
-    TIMESTAMP_COLUMN,
     TARGET_COLUMN,
+    TIMESTAMP_COLUMN,
 )
-
-from energicast.train import load_training_data
 from energicast.features import get_X_y
 from energicast.metrics import evaluate_predictions
-
+from energicast.train import load_training_data
 
 N_ITER = 12
 N_SPLITS = 3
@@ -230,6 +225,9 @@ def tune_models(train, validation):
             y_val,
             y_val_pred,
         )
+        from energicast.tracking import training
+        training(model_name+'_tuned',best_model,train_metrics,val_metrics,X_train)
+
 
         result = {
 

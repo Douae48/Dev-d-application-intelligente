@@ -1,0 +1,7 @@
+FROM python:3.11.14-slim
+WORKDIR /app
+COPY requirements-frontend.txt .
+RUN --mount=type=cache,target=/root/.cache/pip pip install --upgrade pip==26.3.1 && pip install --timeout 120 --retries 5 -r requirements-frontend.txt
+COPY frontend ./frontend
+COPY energicast/__init__.py energicast/client.py ./energicast/
+CMD ["python","-m","streamlit","run","frontend/app.py","--server.address=0.0.0.0","--server.headless=true"]

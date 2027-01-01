@@ -4,17 +4,16 @@ import pandas as pd
 import pytest
 
 from energicast.config import (
-    FEATURE_COLUMNS,
-    MIN_HISTORY_HOURS,
     BUILDING_ID,
+    FEATURE_COLUMNS,
     LAGS,
+    MIN_HISTORY_HOURS,
     ROLLING_WINDOWS,
 )
-
 from energicast.predict import (
-    validate_prediction_inputs,
     build_prediction_features,
     predict_one_hour,
+    validate_prediction_inputs,
 )
 
 

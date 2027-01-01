@@ -4,20 +4,18 @@ import pandas as pd
 from energicast.config import (
     BUILDING_ID,
     CLEAN_DATA_PATH,
-    TIMESTAMP_COLUMN,
+    MAX_FORECAST_HORIZON,
+    MIN_HISTORY_HOURS,
     TARGET_COLUMN,
     TEMPERATURE_COLUMN,
-    MIN_HISTORY_HOURS,
-    MAX_FORECAST_HORIZON,
+    TIMESTAMP_COLUMN,
 )
-
+from energicast.metrics import evaluate_predictions
 from energicast.predict import (
     load_model,
     predict_one_hour,
     validate_prediction_inputs,
 )
-
-from energicast.metrics import evaluate_predictions
 
 
 def forecast_recursive(
@@ -48,7 +46,7 @@ def forecast_recursive(
         isinstance(horizon, bool)
         or not isinstance(horizon, (int, np.integer))
     ):
-        raise ValueError(
+        raise ValueError(  # noqa: TRY004 - contrat de validation de la prevision
             "L'horizon doit etre un entier."
         )
 

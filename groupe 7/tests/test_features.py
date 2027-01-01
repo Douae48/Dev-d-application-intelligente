@@ -12,12 +12,11 @@ import pytest
 
 from energicast.config import (
     FEATURE_COLUMNS,
-    TARGET_COLUMN,
     LAGS,
-    ROLLING_WINDOWS,
     MIN_HISTORY_HOURS,
+    ROLLING_WINDOWS,
+    TARGET_COLUMN,
 )
-
 from energicast.features import build_features, get_X_y
 
 

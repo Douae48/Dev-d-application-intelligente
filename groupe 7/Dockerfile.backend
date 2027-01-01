@@ -9,11 +9,12 @@ ENV PYTHONUNBUFFERED=1
 COPY requirements-inference.txt .
 COPY requirements-backend.txt .
 
-RUN pip install --no-cache-dir -r requirements-backend.txt
+RUN --mount=type=cache,target=/root/.cache/pip pip install --upgrade pip==26.3.1 && pip install --timeout 120 --retries 5 -r requirements-backend.txt
 
 COPY energicast/ ./energicast/
 COPY backend/ ./backend/
-COPY models/ ./models/
+COPY models/best_model.joblib models/metrics.json models/forecast_summary.json models/test_predictions.csv ./models/
+COPY data/processed/energicast_clean.csv data/processed/train.csv ./data/processed/
 
 EXPOSE 8000
 

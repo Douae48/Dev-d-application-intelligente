@@ -1,0 +1,69 @@
+name: EnergiCast
+on:
+  push:
+    branches: [main]
+    tags: ['v1.0', 'v1.0-rc*']
+    paths: ['groupe 7/**', '.github/workflows/energicast-ci.yml']
+  pull_request:
+    paths: ['groupe 7/**', '.github/workflows/energicast-ci.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: groupe 7
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          lfs: true
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install -e . -r requirements-test.txt -r requirements-frontend.txt python-dotenv
+      - run: pip check && ruff check .
+      - run: python -m energicast.prepare
+      - run: python -m pytest -q --junitxml=results.xml
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: pytest
+          path: groupe 7/results.xml
+      - name: Tester les conteneurs
+        run: |
+          echo "ENERGICAST_ADMIN_KEY=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+          echo "ENERGICAST_API_KEY=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+      - run: docker compose up --build -d --wait --wait-timeout 240
+      - run: ENERGICAST_API_URL=http://127.0.0.1:8000 python scripts/check_ui.py
+      - run: docker compose down
+        if: always()
+      - if: startsWith(github.ref, 'refs/tags/v')
+        run: docker save energicast-backend:local energicast-frontend:local | gzip > images.tar.gz
+      - uses: actions/upload-artifact@v6
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          name: images
+          path: groupe 7/images.tar.gz
+          retention-days: 1
+  publish:
+    needs: verify
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      packages: write
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v6
+        with:
+          name: images
+          path: groupe 7
+      - run: |
+          docker load -i images.tar.gz
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          for service in backend frontend; do
+            image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/energicast-$service:$GITHUB_REF_NAME"
+            docker tag "energicast-$service:local" "$image"
+            docker push "$image"
+          done
