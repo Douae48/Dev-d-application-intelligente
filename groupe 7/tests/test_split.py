@@ -11,15 +11,14 @@ import pandas as pd
 import pytest
 
 from energicast.config import (
-    TIMESTAMP_COLUMN,
-    TARGET_COLUMN,
     FEATURE_COLUMNS,
+    TARGET_COLUMN,
+    TIMESTAMP_COLUMN,
 )
-
 from energicast.split import (
     chronological_split,
-    validate_splits,
     get_split_info,
+    validate_splits,
 )
 
 

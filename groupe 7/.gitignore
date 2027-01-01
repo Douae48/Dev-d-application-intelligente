@@ -67,3 +67,8 @@ desktop.ini
 *.tmp
 *.temp
 *.bak
+runtime/
+mlruns/
+mlflow.db
+.dvc-store/
+releases/

@@ -5,16 +5,16 @@ import numpy as np
 import pandas as pd
 
 from energicast.config import (
-    MODEL_PATH,
+    BUILDING_ID,
     CLEAN_DATA_PATH,
     FEATURE_COLUMNS,
-    TARGET_COLUMN,
-    TIMESTAMP_COLUMN,
-    TEMPERATURE_COLUMN,
-    MIN_HISTORY_HOURS,
     LAGS,
+    MIN_HISTORY_HOURS,
+    MODEL_PATH,
     ROLLING_WINDOWS,
-    BUILDING_ID,
+    TARGET_COLUMN,
+    TEMPERATURE_COLUMN,
+    TIMESTAMP_COLUMN,
 )
 
 
@@ -27,7 +27,9 @@ def load_model():
             f"Modele introuvable : {MODEL_PATH}"
         )
 
-    model = joblib.load(MODEL_PATH)
+    from energicast.release import ACTIVE, info
+    info()
+    model = joblib.load(ACTIVE)
 
     if not hasattr(model, "predict"):
         raise TypeError(
@@ -35,16 +37,12 @@ def load_model():
             "de methode predict."
         )
 
-    if hasattr(model, "n_features_in_"):
-
-        if model.n_features_in_ != len(FEATURE_COLUMNS):
+    if hasattr(model, "n_features_in_") and model.n_features_in_ != len(FEATURE_COLUMNS):
             raise ValueError(
                 "Nombre de features incompatible."
             )
 
-    if hasattr(model, "feature_names_in_"):
-
-        if list(model.feature_names_in_) != FEATURE_COLUMNS:
+    if hasattr(model, "feature_names_in_") and list(model.feature_names_in_) != FEATURE_COLUMNS:
             raise ValueError(
                 "Ordre des features incompatible."
             )

@@ -1,3 +1,7 @@
+# Mise à jour de conception
+
+Le gestionnaire surveille le seul bureau Hog_office_Bill. Voir [les mesures](results.md), [la fiche du modèle](model_card.md), [les ADR](adr/) et [l'architecture actuelle](../README.md). Le cadrage initial est conservé ci-dessous.
+
 # Étude de conception — EnergiCast
 
 Groupe : Kouchih Douae, Sofia Hazime, Sara Hasnaoui · Version : brouillon · Date : 25/11/2026

@@ -2,23 +2,17 @@
 import json
 import logging
 import time
-
 from contextlib import asynccontextmanager
-from typing import Annotated
-from datetime import datetime
 
-from fastapi import FastAPI, HTTPException, Request
-from pydantic import (
-    BaseModel,
-    Field,
-    field_validator,
-    model_validator
-)
+from fastapi import Depends, FastAPI, HTTPException, Request
 
-from energicast.predict import load_model, predict_one_hour
-from energicast.forecast import forecast_recursive
+from backend.extra import admin, metadata, router
+from backend.schemas import ForecastRequest, PredictRequest
+from backend.security import authenticated
+from energicast import monitoring as monitor
 from energicast.config import MODELS_DIR
-
+from energicast.forecast import forecast_recursive
+from energicast.predict import load_model, predict_one_hour
 
 # ==========================================
 # 1. CONFIGURATION DES LOGS
@@ -86,9 +80,11 @@ async def log_requests(request: Request, call_next):
             duration
         )
 
+        monitor.request(response.status_code, duration)
         return response
 
     except Exception:
+        monitor.request(500, time.perf_counter()-start_time)
         logger.exception(
             "Erreur interne | %s %s",
             request.method,
@@ -101,97 +97,9 @@ async def log_requests(request: Request, call_next):
 # 4. SCHEMAS DE VALIDATION
 # ==========================================
 
-Consumption = Annotated[
-    float, Field(ge=0, allow_inf_nan=False)
-]
 
-Temperature = Annotated[
-    float, Field(allow_inf_nan=False)
-]
-
-
-def validate_timestamp(value: str) -> str:
-
-    try:
-        dt = datetime.fromisoformat(value)
-
-    except ValueError:
-        raise ValueError("Format de date invalide")
-
-    if dt.tzinfo is not None:
-        raise ValueError(
-            "La date doit être sans fuseau horaire"
-        )
-
-    if (
-        dt.minute != 0
-        or dt.second != 0
-        or dt.microsecond != 0
-    ):
-        raise ValueError(
-            "La date doit être alignée à l'heure"
-        )
-
-    return value
-
-
-class PredictRequest(BaseModel):
-
-    building_id: str = BUILDING_ID
-    timestamp: str
-    temperature: Temperature
-
-    history: list[Consumption] = Field(
-        min_length=168,
-        max_length=168
-    )
-
-    @field_validator("timestamp")
-    @classmethod
-    def check_timestamp(cls, value):
-        return validate_timestamp(value)
-
-
-class ForecastRequest(BaseModel):
-
-    building_id: str = BUILDING_ID
-    start_timestamp: str
-
-    history: list[Consumption] = Field(
-        min_length=168,
-        max_length=168
-    )
-
-    future_temperatures: list[Temperature] = Field(
-        min_length=1,
-        max_length=24
-    )
-
-    horizon: int = Field(
-        ge=1,
-        le=24,
-        strict=True
-    )
-
-    @field_validator("start_timestamp")
-    @classmethod
-    def check_timestamp(cls, value):
-        return validate_timestamp(value)
-
-    @model_validator(mode="after")
-    def check_temperatures(self):
-
-        if len(self.future_temperatures) != self.horizon:
-            raise ValueError(
-                "Le nombre de températures doit correspondre à l'horizon"
-            )
-
-        return self
-
-
-# ==========================================
-# 5. VALIDATION DU BATIMENT
-# ==========================================
+app.include_router(router)
+app.include_router(admin)
 
 def check_building(value):
 
@@ -240,7 +148,7 @@ def health():
 # 7. PREDICTION H+1
 # ==========================================
 
-@app.post("/v1/predict", tags=["Prediction"])
+@app.post("/v1/predict", tags=["Prediction"], dependencies=[Depends(authenticated)])
 def predict(req: PredictRequest):
 
     check_building(req.building_id)
@@ -258,6 +166,7 @@ def predict(req: PredictRequest):
             req.building_id
         )
 
+        monitor.record(req, result)
         return result
 
     except ValueError as exc:
@@ -298,7 +207,7 @@ def predict(req: PredictRequest):
 # 8. PREVISION DE 1 A 24 HEURES
 # ==========================================
 
-@app.post("/v1/forecast", tags=["Forecast"])
+@app.post("/v1/forecast", tags=["Forecast"], dependencies=[Depends(authenticated)])
 def forecast(req: ForecastRequest):
 
     check_building(req.building_id)
@@ -318,6 +227,7 @@ def forecast(req: ForecastRequest):
             req.horizon
         )
 
+        monitor.record(req, result)
         return result
 
     except ValueError as exc:
@@ -358,7 +268,7 @@ def forecast(req: ForecastRequest):
 # 9. METRIQUES DU MODELE
 # ==========================================
 
-@app.get("/v1/metrics", tags=["Metrics"])
+@app.get("/v1/metrics", tags=["Metrics"], dependencies=[Depends(authenticated)])
 def metrics():
 
     try:
@@ -438,3 +348,7 @@ def metrics():
             status_code=503,
             detail="Métriques indisponibles"
         )
+
+app.add_api_route("/predict",predict,methods=["POST"],dependencies=[Depends(authenticated)],include_in_schema=False)
+app.add_api_route("/metrics",metrics,dependencies=[Depends(authenticated)],include_in_schema=False)
+app.add_api_route("/model/info",metadata,dependencies=[Depends(authenticated)],include_in_schema=False)

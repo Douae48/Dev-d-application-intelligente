@@ -5,12 +5,11 @@ import pytest
 
 from energicast.config import (
     BUILDING_ID,
-    MIN_HISTORY_HOURS,
     MAX_FORECAST_HORIZON,
+    MIN_HISTORY_HOURS,
 )
-
-from energicast.predict import predict_one_hour
 from energicast.forecast import forecast_recursive
+from energicast.predict import predict_one_hour
 
 
 class DummyRecursiveModel:

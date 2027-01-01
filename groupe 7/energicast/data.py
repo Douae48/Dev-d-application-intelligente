@@ -16,12 +16,11 @@ import pandas as pd
 from energicast.config import (
     CLEAN_DATA_PATH,
     EDA_SUMMARY_PATH,
-    TIMESTAMP_COLUMN,
+    FREQUENCY,
     TARGET_COLUMN,
     TEMPERATURE_COLUMN,
-    FREQUENCY,
+    TIMESTAMP_COLUMN,
 )
-
 
 REQUIRED_COLUMNS = [
     TIMESTAMP_COLUMN,
@@ -182,8 +181,8 @@ def get_data_info(df: pd.DataFrame) -> dict:
     """Retourne les principales informations du dataset."""
 
     return {
-        "observations": int(len(df)),
-        "columns": int(len(df.columns)),
+        "observations": len(df),
+        "columns": len(df.columns),
         "start_date": str(df[TIMESTAMP_COLUMN].min()),
         "end_date": str(df[TIMESTAMP_COLUMN].max()),
         "missing_values": int(df.isna().sum().sum()),

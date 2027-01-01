@@ -13,23 +13,20 @@ import time
 import joblib
 import numpy as np
 import pandas as pd
-
-from sklearn.linear_model import LinearRegression
 from sklearn.ensemble import RandomForestRegressor
+from sklearn.linear_model import LinearRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
-
 from xgboost import XGBRegressor
 
 from energicast.config import (
-    PROCESSED_DIR,
-    MODELS_DIR,
-    TIMESTAMP_COLUMN,
-    TARGET_COLUMN,
     FEATURE_COLUMNS,
+    MODELS_DIR,
+    PROCESSED_DIR,
     RANDOM_STATE,
+    TARGET_COLUMN,
+    TIMESTAMP_COLUMN,
 )
-
 from energicast.features import get_X_y
 from energicast.metrics import evaluate_predictions
 
@@ -190,6 +187,8 @@ def train_models(
 
         results.append(result)
 
+        from energicast.tracking import training
+        training(model_name,model,train_metrics,val_metrics,X_train)
         trained_models[model_name] = model
 
         predictions[model_name] = y_val_pred

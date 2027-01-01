@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "energicast"
+version = "1.0.0"
+requires-python = ">=3.11,<3.13"
+dynamic = ["dependencies"]
+
+[tool.setuptools]
+packages = ["energicast", "backend"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements-inference.txt"]}
+
+[tool.ruff]
+target-version = "py311"
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","I","RUF046","SIM102","TRY004"]
+
+[tool.ruff.lint.per-file-ignores]
+"notebooks/*.ipynb" = ["E402"] # initialisation du chemin avant les imports locaux
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -13,16 +13,15 @@ import numpy as np
 import pandas as pd
 
 from energicast.config import (
-    TIMESTAMP_COLUMN,
-    TARGET_COLUMN,
     FEATURE_COLUMNS,
     FEATURES_DATA_PATH,
     PROCESSED_DIR,
+    TARGET_COLUMN,
+    TEST_RATIO,
+    TIMESTAMP_COLUMN,
     TRAIN_RATIO,
     VALIDATION_RATIO,
-    TEST_RATIO,
 )
-
 from energicast.features import get_X_y
 
 
@@ -158,7 +157,7 @@ def get_split_info(df: pd.DataFrame) -> dict:
     """Retourne les informations d'un ensemble."""
 
     return {
-        "observations": int(len(df)),
+        "observations": len(df),
         "start_date": str(
             df[TIMESTAMP_COLUMN].min()
         ),

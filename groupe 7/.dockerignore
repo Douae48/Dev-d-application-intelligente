@@ -7,7 +7,17 @@ __pycache__/
 *.pyc
 notebooks/
 data/raw/
+data/snapshot/
+data/incoming/
+*.egg-info/
+.ruff_cache/
 models/candidates/
 tests/
 .env
+.env.*
+*.pdf
+runtime/
+.dvc*/
+mlruns/
+releases/
 .vscode/

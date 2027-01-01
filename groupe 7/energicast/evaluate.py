@@ -13,26 +13,27 @@ import time
 import joblib
 import numpy as np
 import pandas as pd
-
 from sklearn.base import clone
 
+from energicast.baseline import evaluate_baselines
 from energicast.config import (
-    PROCESSED_DIR,
-    MODELS_DIR,
-    MODEL_PATH,
-    METRICS_PATH,
     BUILDING_ID,
-    SITE_ID,
     FEATURE_COLUMNS,
-    TIMESTAMP_COLUMN,
-    TARGET_COLUMN,
     FORECAST_HORIZON,
+    MODELS_DIR,
+    PROCESSED_DIR,
+    ROOT_DIR,
+    SITE_ID,
+    TARGET_COLUMN,
+    TIMESTAMP_COLUMN,
 )
-
-from energicast.train import load_training_data
 from energicast.features import get_X_y
 from energicast.metrics import evaluate_predictions
-from energicast.baseline import evaluate_baselines
+from energicast.train import load_training_data
+
+OUTPUT=ROOT_DIR/"runtime"/"evaluation"
+MODEL_PATH=OUTPUT/"best_model.joblib"
+METRICS_PATH=OUTPUT/"metrics.json"
 
 
 def load_candidate_results():
@@ -281,7 +282,7 @@ def save_feature_importance(model):
     ).reset_index(drop=True)
 
     importance.to_csv(
-        MODELS_DIR / "feature_importance.csv",
+        OUTPUT / "feature_importance.csv",
         index=False,
     )
 
@@ -301,7 +302,7 @@ def save_final_artifacts(
 ):
     """Sauvegarde le modele final et ses metriques."""
 
-    MODELS_DIR.mkdir(
+    OUTPUT.mkdir(
         parents=True,
         exist_ok=True,
     )
@@ -312,17 +313,17 @@ def save_final_artifacts(
     )
 
     candidates.to_csv(
-        MODELS_DIR / "candidate_ranking.csv",
+        OUTPUT / "candidate_ranking.csv",
         index=False,
     )
 
     predictions.to_csv(
-        MODELS_DIR / "test_predictions.csv",
+        OUTPUT / "test_predictions.csv",
         index=False,
     )
 
     baseline_results.to_csv(
-        MODELS_DIR / "test_baseline_results.csv",
+        OUTPUT / "test_baseline_results.csv",
         index=False,
     )
 
@@ -373,9 +374,9 @@ def save_final_artifacts(
 
         "number_of_features": len(FEATURE_COLUMNS),
 
-        "training_observations": int(len(combined)),
+        "training_observations": len(combined),
 
-        "test_observations": int(len(test)),
+        "test_observations": len(test),
 
         "training_start": str(
             combined[TIMESTAMP_COLUMN].min()
@@ -594,6 +595,9 @@ if __name__ == "__main__":
         )
     )
 
+    from energicast.config import PROCESSED_DIR
+    from energicast.tracking import track
+    track("final-"+str(best["candidate"]),final_model,metrics,combined[FEATURE_COLUMNS], [PROCESSED_DIR/(s+".csv") for s in ("train","validation","test")],register=True,tags={"purpose":"evaluation"})
     summary = save_final_artifacts(
         final_model,
         best,

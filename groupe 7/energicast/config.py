@@ -9,7 +9,6 @@ Responsabilite : Data & Machine Learning
 
 from pathlib import Path
 
-
 # ==================================================
 # 1. Chemins du projet
 # ==================================================

@@ -1,0 +1,6 @@
+outs:
+- md5: 73149ce8363a8c16c55410ed50e8736d.dir
+  size: 6087047
+  nfiles: 4
+  hash: md5
+  path: snapshot

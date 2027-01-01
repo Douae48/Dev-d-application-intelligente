@@ -1,3 +1,33 @@
+# Contrat actif 1.0.0
+
+Base Docker http://127.0.0.1:8000, Swagger /docs, OpenAPI /openapi.json. JSON, heures locales ISO sans fuseau. Codes 200, 401, 409 pour les doublons, 422 pour les erreurs de validation, 503 en cas d'indisponibilité. Toutes les routes de données exigent X-API-Key. Utiliser la clé administrateur uniquement pour les observations.
+
+| Route | Contenu |
+|---|---|
+| GET /health | Contrôle public du modèle |
+| POST /v1/predict ou /predict | history de 168 valeurs en kWh, timestamp, temperature, building_id facultatif |
+| POST /v1/forecast | history, start_timestamp, horizon de 1 à 24, future_temperatures de même longueur |
+| GET /v1/metrics ou /metrics | Rapport historique initial |
+| GET /v1/model/info ou /model/info | Version active, empreinte, variables et run si disponible |
+| POST /v1/explain | Contrat de predict, référence et contributions en kWh |
+| GET /v1/history | end et hours pour les mesures |
+| GET /v1/evaluation | Mesures et sorties du test initial |
+| GET /v1/monitoring | Erreurs, p50/p95 en ms, alertes et scores |
+| POST /v1/observations | Lot administrateur, voir operations.md |
+
+Exemple avec le client HTTPX et les variables de .env depuis la racine du projet
+
+```python
+from dotenv import load_dotenv
+from energicast.client import Client
+load_dotenv(".env")
+api = Client()
+history = [r["electricity_kwh"] for r in api.call("history")]
+print(api.call("predict", dict(history=history, timestamp="2018-01-01T00:00:00", temperature=5)))
+```
+
+Les exemples suivants conservent le format initial. La table ci-dessus et le contrat OpenAPI actif priment.
+
 # EnergiCast — Contrat API
 
 ## 1. Informations générales

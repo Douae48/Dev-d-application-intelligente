@@ -8,7 +8,7 @@ name: ci
 on:
   push:
     branches: [main]
-    tags: ["v*"]
+    tags: ["v*", "!v1.0", "!v1.0-rc*"]  # EnergiCast a son propre workflow
   pull_request:
 
 defaults:

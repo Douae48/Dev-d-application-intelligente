@@ -11,16 +11,14 @@ import numpy as np
 import pandas as pd
 
 from energicast.config import (
-    TIMESTAMP_COLUMN,
-    TARGET_COLUMN,
-    TEMPERATURE_COLUMN,
     FEATURE_COLUMNS,
     FEATURES_DATA_PATH,
     LAGS,
-    ROLLING_WINDOWS,
     MIN_HISTORY_HOURS,
+    ROLLING_WINDOWS,
+    TARGET_COLUMN,
+    TIMESTAMP_COLUMN,
 )
-
 from energicast.data import load_data, validate_data
 
 
